@@ -1,4 +1,4 @@
-.TH ciaaw 3 "@DATE@" "@VERSION@" "Library calls"
+.TH ciaaw_lib 3 "@DATE@" "@VERSION@" "Library calls"
 
 .SH NAME
 \" {{{
