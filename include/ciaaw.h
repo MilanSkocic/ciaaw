@@ -12,6 +12,8 @@
 #endif
 #include <stdbool.h>
 
+ADD_IMPORT extern const double ciaaw_common_Mu;
+
 extern int ciaaw_s2z(char *s, int n);
 
 extern char* ciaaw_get_version(void); 

@@ -6,7 +6,6 @@
 #include <ctype.h>
 #include <math.h>
 #include "ciaaw.h"
-#include "codata.h"
 
 #define VERSION_SIZE 256
 
@@ -332,7 +331,7 @@ int main(int argc, char **argv){
                 fnaw = true;
                 break;
             case 'm':
-                cmu = MOLAR_MASS_CONSTANT.value*1000.0;
+                cmu = ciaaw_common_Mu*1000.0;
                 break;
             case 'c':
                 fheader = true;
@@ -367,7 +366,7 @@ int main(int argc, char **argv){
     if(fspecies){
         if(fheader){printf("%-16s%-16s\n", "Species", "M-g.mol-1");}
         for(k=optind;k<argc;k++){
-            mm_value = mm(argv[k], &ierr, errmsg)*MOLAR_MASS_CONSTANT.value*1000;
+            mm_value = mm(argv[k], &ierr, errmsg)*cmu*1000;
             if(ierr<0){
                 printf("[Error %d] - %s\n", ierr, errmsg);
             }else{
