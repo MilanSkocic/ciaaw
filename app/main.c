@@ -41,9 +41,11 @@ static void version_text(){
 // FUNCTION: USAGE_TEXT()
 //----------------------------------------------------------------------
 //{{{
-static void usage_text(){
-    printf("%s\n", "ciaaw [-s|--saw] [-i|--ice] [-n|--naw] [-m|--mu] [-c|--colnames] [-M|--molarmass SPECIES]");
-    printf("%s\n", "      [-u|--usage] [-v|--version] [-h|--help] ELEMENT...");
+static void usage_text(int help){
+    printf("%s\n", "Usage: ciaaw [OPTION]... [ARG]...");
+    if(help){
+        printf("%s\n", "Try \'ciaaw -h|--help\' for more information.");
+    }
 }
 //}}}
 //----------------------------------------------------------------------
@@ -55,7 +57,7 @@ static void usage_text(){
 static void help_text(struct option_t *options){
 int i=0;
 char buf[64];
-printf("%s\n", "Usage: ciaaw [OPTION]... ELEMENT...");
+usage_text(0);
 printf("%s\n", "ciaaw - atomic weights, isotopic compositions and nuclides' atomic weights.");
 printf("%s\n", "");
 while(options[i].s != NULL){
@@ -342,7 +344,7 @@ int main(int argc, char **argv){
                 version_text();
                 return EXIT_SUCCESS;
             case 'u':
-                usage_text();
+                usage_text(1);
                 return EXIT_SUCCESS;
             case 'h':
                 help_text(loptions);
