@@ -3,6 +3,7 @@ VERSION 1.4.1
  - Remove dependency to codata.
  - Simplify usage and help texts in ciaaw(1).
  - Update -M/--molarmass documentation and synopsis in ciaaw(1).
+ - Bug fix in ciaaw(1) where cmu was multiplied by 1000 even when scaled to 1.
 
 
 VERSION 1.4.0
