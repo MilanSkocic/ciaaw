@@ -14,7 +14,7 @@ use ciaaw__pte, only: pt
 implicit none(type,external)
 private
 
-character(len=*), parameter, private :: v = '1.4.0'
+character(len=*), parameter, private :: v = '1.4.1'
 character(len=:), allocatable, target :: vf
 character(len=:), allocatable, target :: vc
 
