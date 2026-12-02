@@ -1,4 +1,4 @@
-.TH ciaaw 1 "28 November 2026" "1.4.0" "User Commands"
+.TH ciaaw 1 "02 December 2026" "1.4.1" "User Commands"
 
 .SH NAME
 \"{{{
@@ -8,7 +8,7 @@ ciaaw \- CLI for ciaaw
 .SH SYNOPSIS
 \"{{{
 .B ciaaw
-[\fIOPTION\fP]\.\.\. [\fIELEMENT\fP]\.\.\.
+[\fIOPTION\fP]\.\.\. [\fIELEMENT\fP|\fISPECIES\fP]\.\.\.
 \"}}}
 
 .SH DESCRIPTION
@@ -42,9 +42,16 @@ atomic weights by the molar mass constant Mu.
 .B
 \-c, \-\-colnames
 Show the headers in the outputs.
-.TP 
-.BI "\-M, \-\-molarmass " SPECIES
-Compute the molar mass of the given species.
+.TP
+.B
+\-M, \-\-molarmass
+Compute the molar mass of one or more chemical species (given as positional
+arguments) from standard atomic weights.
+Formulas may contain element symbols, integer stoichiometric coefficients,
+and parentheses with optional multipliers (e.g., \fBCa(OH)2\fP).
+Combine with \fB\-m\fP to multiply by the CODATA 2022 molar mass constant
+\fBMu\fP from Fortran \fBstdlib\fP.
+Cannot be combined with \fB\-s\fP, \fB\-i\fP, or \fB\-n\fP.
 .TP
 .B
 \-u, \-\-usage
@@ -67,6 +74,7 @@ Minimal example
       ciaaw
       ciaaw H C B O Zr Nb --saw --ice --naw --colnames
       ciaaw H C B O Zr Nb -sinc
+      ciaaw -M -m -c H2O "Ca(OH)2"
 .ft R
 .fi
 \"}}}

@@ -6,7 +6,6 @@
 #include <ctype.h>
 #include <math.h>
 #include "ciaaw.h"
-#include "codata.h"
 
 #define VERSION_SIZE 256
 
@@ -41,9 +40,11 @@ static void version_text(){
 // FUNCTION: USAGE_TEXT()
 //----------------------------------------------------------------------
 //{{{
-static void usage_text(){
-    printf("%s\n", "ciaaw [-s|--saw] [-i|--ice] [-n|--naw] [-m|--mu] [-c|--colnames] [-M|--molarmass SPECIES]");
-    printf("%s\n", "      [-u|--usage] [-v|--version] [-h|--help] ELEMENT...");
+static void usage_text(int help){
+    printf("%s\n", "Usage: ciaaw [OPTION]... [ARG]...");
+    if(help){
+        printf("%s\n", "Try \'ciaaw -h|--help\' for more information.");
+    }
 }
 //}}}
 //----------------------------------------------------------------------
@@ -55,7 +56,7 @@ static void usage_text(){
 static void help_text(struct option_t *options){
 int i=0;
 char buf[64];
-printf("%s\n", "Usage: ciaaw [OPTION]... ELEMENT...");
+usage_text(0);
 printf("%s\n", "ciaaw - atomic weights, isotopic compositions and nuclides' atomic weights.");
 printf("%s\n", "");
 while(options[i].s != NULL){
@@ -330,7 +331,7 @@ int main(int argc, char **argv){
                 fnaw = true;
                 break;
             case 'm':
-                cmu = MOLAR_MASS_CONSTANT.value*1000.0;
+                cmu = ciaaw_common_Mu*1000.0;
                 break;
             case 'c':
                 fheader = true;
@@ -342,7 +343,7 @@ int main(int argc, char **argv){
                 version_text();
                 return EXIT_SUCCESS;
             case 'u':
-                usage_text();
+                usage_text(1);
                 return EXIT_SUCCESS;
             case 'h':
                 help_text(loptions);
@@ -365,7 +366,7 @@ int main(int argc, char **argv){
     if(fspecies){
         if(fheader){printf("%-16s%-16s\n", "Species", "M-g.mol-1");}
         for(k=optind;k<argc;k++){
-            mm_value = mm(argv[k], &ierr, errmsg)*MOLAR_MASS_CONSTANT.value*1000;
+            mm_value = mm(argv[k], &ierr, errmsg)*cmu*1000;
             if(ierr<0){
                 printf("[Error %d] - %s\n", ierr, errmsg);
             }else{

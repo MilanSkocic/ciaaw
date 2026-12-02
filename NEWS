@@ -1,3 +1,10 @@
+VERSION 1.4.1[dev]
+ - Fix wrong python version in pyproject.toml
+ - Remove dependency to codata.
+ - Simplify usage and help texts in ciaaw(1).
+ - Update -M/--molarmass documentation and synopsis in ciaaw(1).
+
+
 VERSION 1.4.0
   - Remove support for Python 3.10.
   - Add support for Python 3.15.
