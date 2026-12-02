@@ -4,7 +4,7 @@ NAME
      ciaaw - CLI for ciaaw
 
 SYNOPSIS
-     ciaaw [OPTION]... [ELEMENT]...
+     ciaaw [OPTION]... [ELEMENT|SPECIES]...
 
 DESCRIPTION
      ciaaw  is  a  command  line  interface  which  provides the atomic
@@ -29,8 +29,14 @@ OPTIONS
      -c, --colnames
             Show the headers in the outputs.
 
-     -M, --molarmass SPECIES
-            Compute the molar mass of the given species.
+     -M, --molarmass
+            Compute  the  molar  mass  of  one or more chemical species
+            (given  as  positional  arguments)  from  standard   atomic
+            weights.   Formulas  may  contain  element symbols, integer
+            stoichiometric coefficients, and parentheses with  optional
+            multipliers  (e.g.,  Ca(OH)2).  Combine with -m to multiply
+            by the CODATA 2022 molar  mass  constant  Mu  from  Fortran
+            stdlib.  Cannot be combined with -s, -i, or -n.
 
      -u, --usage
             Show usage text and exit.
@@ -46,10 +52,11 @@ EXAMPLE
            ciaaw
            ciaaw H C B O Zr Nb --saw --ice --naw --colnames
            ciaaw H C B O Zr Nb -sinc
+           ciaaw -M -m -c H2O "Ca(OH)2"
 
 SEE ALSO
      ciaaw(1),     ciaaw_lib(3),     ciaaw_version(3),    ciaaw_saw(3),
      ciaaw_ice(3),    ciaaw_nice(3),    ciaaw_naw(3),    ciaaw_nnaw(3),
      ciaaw_ices(3), ciaaw_naws(3), ciaaw_s2z(3)
 
-1.4.0                       02 December 2026                   ciaaw(1)
+1.4.1                       02 December 2026                   ciaaw(1)
