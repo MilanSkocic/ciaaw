@@ -1,4 +1,4 @@
-VERSION 1.4.1[dev]
+VERSION 1.4.1
  - Fix wrong python version in pyproject.toml
  - Remove dependency to codata.
  - Simplify usage and help texts in ciaaw(1).
