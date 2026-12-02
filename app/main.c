@@ -366,7 +366,7 @@ int main(int argc, char **argv){
     if(fspecies){
         if(fheader){printf("%-16s%-16s\n", "Species", "M-g.mol-1");}
         for(k=optind;k<argc;k++){
-            mm_value = mm(argv[k], &ierr, errmsg)*cmu*1000;
+            mm_value = mm(argv[k], &ierr, errmsg)*cmu;
             if(ierr<0){
                 printf("[Error %d] - %s\n", ierr, errmsg);
             }else{
