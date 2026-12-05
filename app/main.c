@@ -274,7 +274,7 @@ int main(int argc, char **argv){
     int i,j,k, iopt;
     char *s;
 
-    bool fsaw, fice, fnaw, fheader, fspecies;
+    bool fsaw, fice, fnaw, fheaders, fspecies;
     double x, dx, cmu;
     
     int nice, nnaw;
@@ -290,7 +290,7 @@ int main(int argc, char **argv){
     fsaw = false;
     fice = false;
     fnaw = false;
-    fheader = true;
+    fheaders = true;
     fspecies = false;
     cmu = 1.0;
     nice = 0;
@@ -335,10 +335,10 @@ int main(int argc, char **argv){
                 cmu = ciaaw_common_Mu*1000.0;
                 break;
             case 'c':
-                fheader = true;
+                fheaders = true;
                 break;
             case 'H':
-                fheader = false;
+                fheaders = false;
                 break;
             case 'M':
                 fspecies = true;
@@ -368,7 +368,7 @@ int main(int argc, char **argv){
     }
     
     if(fspecies){
-        if(fheader){printf("%-16s%-16s\n", "Species", "M-g.mol-1");}
+        if(fheaders){printf("%-16s%-16s\n", "Species", "M-g.mol-1");}
         for(k=optind;k<argc;k++){
             mm_value = mm(argv[k], &ierr, errmsg)*cmu;
             if(ierr<0){
@@ -381,7 +381,7 @@ int main(int argc, char **argv){
     }
 
     if(fsaw){
-        if(fheader){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "M", "dM");}
+        if(fheaders){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "M", "dM");}
         for(k=optind;k<argc;k++){
             x = ciaaw_saw(argv[k], strlen(argv[k]), true, false); 
             dx = ciaaw_saw(argv[k], strlen(argv[k]), true, true); 
@@ -398,7 +398,7 @@ int main(int argc, char **argv){
         }
     }
     if(fice){
-        if(fheader){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "C", "dC");}
+        if(fheaders){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "C", "dC");}
         for(k=optind;k<argc;k++){
             nice = ciaaw_nice(argv[k], strlen(argv[k]));
             ice_values = ciaaw_ices(argv[k], strlen(argv[k]));
@@ -425,7 +425,7 @@ int main(int argc, char **argv){
         }
     }
     if(fnaw){
-        if(fheader){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "M", "dM");}
+        if(fheaders){printf("%-5s%-5s%-5s%-16s%-16s\n", "S", "Z", "A", "M", "dM");}
         for(k=optind;k<argc;k++){
             nnaw = ciaaw_nnaw(argv[k], strlen(argv[k]));
             naw_values = ciaaw_naws(argv[k], strlen(argv[k]));
