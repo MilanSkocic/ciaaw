@@ -290,7 +290,7 @@ int main(int argc, char **argv){
     fsaw = false;
     fice = false;
     fnaw = false;
-    fheader = false;
+    fheader = true;
     fspecies = false;
     cmu = 1.0;
     nice = 0;
@@ -306,7 +306,7 @@ int main(int argc, char **argv){
     {"-i", "--ice",      NULL,        "Get the isotopic composition."},
     {"-n", "--naw",      NULL,        "Get the nuclide atomic weight."},
     {"-m", "--mu",       NULL,        "Get the molar mass in g/mol."},
-    {"-H", "--headers",  NULL,        "Show headers."},
+    {"-H", "--headers",  NULL,        "Do not show headers."},
     {"-c", "--colnames", NULL,        "Show headers."},
     {"-M", "--molarmass",NULL,        "Compute the molar mass."},
     {"-u", "--usage",    NULL,        "Show usage text and exit."},
@@ -334,11 +334,11 @@ int main(int argc, char **argv){
             case 'm':
                 cmu = ciaaw_common_Mu*1000.0;
                 break;
-            case 'H':
-                fheader = true;
-                break;
             case 'c':
                 fheader = true;
+                break;
+            case 'H':
+                fheader = false;
                 break;
             case 'M':
                 fspecies = true;
