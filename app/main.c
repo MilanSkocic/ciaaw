@@ -28,7 +28,7 @@ static void version_text(){
     strcpy(v, "ciaaw ");
     strcat(v, ciaaw_version());
     strcat(v, "\n\n");
-    strcat(v, "Copyright (c) 2022 Milan Skocic\n");
+    strcat(v, "Copyright (c) 2023-2027 Milan Skocic\n");
     strcat(v, "License MIT\n");
     strcat(v, "\n");
     strcat(v, "Written by Milan Skocic\n");
@@ -41,7 +41,7 @@ static void version_text(){
 //----------------------------------------------------------------------
 //{{{
 static void usage_text(int help){
-    printf("%s\n", "Usage: ciaaw [OPTION]... [ARG]...");
+    printf("%s\n", "Usage: ciaaw [OPTION]... [ELEMENT|SPECIES]...");
     if(help){
         printf("%s\n", "Try \'ciaaw -h|--help\' for more information.");
     }
