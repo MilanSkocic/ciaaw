@@ -302,17 +302,17 @@ int main(int argc, char **argv){
     s = NULL;
     
     static struct option_t loptions[]={
-    {"-s", "--saw",      NULL,        "Get the standard atomic weight."},
-    {"-i", "--ice",      NULL,        "Get the isotopic composition."},
-    {"-n", "--naw",      NULL,        "Get the nuclide atomic weight."},
-    {"-m", "--mu",       NULL,        "Get the molar mass in g/mol."},
-    {"-H", "--headers",  NULL,        "Do not show headers."},
-    {"-c", "--colnames", NULL,        "Show headers."},
-    {"-M", "--molarmass",NULL,        "Compute the molar mass."},
-    {"-u", "--usage",    NULL,        "Show usage text and exit."},
-    {"-v", "--version",  NULL,        "Show version information and exit."},
-    {"-h", "--help",     NULL,        "Show help text and exit."},
-    {NULL, NULL,         NULL,        NULL} };
+    {"-s", "--saw",        NULL,        "Get the standard atomic weight."},
+    {"-i", "--ice",        NULL,        "Get the isotopic composition."},
+    {"-n", "--naw",        NULL,        "Get the nuclide atomic weight."},
+    {"-m", "--mu",         NULL,        "Get the molar mass in g/mol."},
+    {"-H", "--no-headers", NULL,        "Do not show headers."},
+    {"-c", "--colnames",   NULL,        "Show headers."},
+    {"-M", "--molarmass",  NULL,        "Compute the molar mass."},
+    {"-u", "--usage",      NULL,        "Show usage text and exit."},
+    {"-v", "--version",    NULL,        "Show version information and exit."},
+    {"-h", "--help",       NULL,        "Show help text and exit."},
+    {NULL, NULL,           NULL,        NULL} };
 
     for(i=1;i<argc;i++){
         if (strcmp(argv[i], "--") == 0) {break;} // Stop translating options after the POSIX delimiter
