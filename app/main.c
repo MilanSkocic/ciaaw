@@ -10,12 +10,12 @@
 #define VERSION_SIZE 256
 
 #define ERR_MSG_SIZE          256
-#define ERR_INCORRECT_ELEMENT -1
-#define ERR_NO_SAW            -2
-#define ERR_BRACKETS_MISMATCH -3
-#define ERR_NOT_ALPHANUM      -4
-#define ERR_NO_ICE            -5
-#define ERR_NO_NAW            -6
+#define ERR_INCORRECT_ELEMENT 1
+#define ERR_NO_SAW            2
+#define ERR_BRACKETS_MISMATCH 3
+#define ERR_NOT_ALPHANUM      4
+#define ERR_NO_ICE            5
+#define ERR_NO_NAW            6
 
 struct option_t {char *s; char *l; char *arg; char *help;};
 
