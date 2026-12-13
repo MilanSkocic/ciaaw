@@ -19,10 +19,6 @@
 
 struct option_t {char *s; char *l; char *arg; char *help;};
 
-//----------------------------------------------------------------------
-// FUNCTION: VERSION_TEXT()
-//----------------------------------------------------------------------
-//{{{
 static void version_text(){
     char v[VERSION_SIZE];
     strcpy(v, "ciaaw ");
@@ -34,32 +30,21 @@ static void version_text(){
     strcat(v, "Written by Milan Skocic\n");
     printf("%s", v);
 }
-//}}}
 
-//----------------------------------------------------------------------
-// FUNCTION: USAGE_TEXT()
-//----------------------------------------------------------------------
-//{{{
 static void usage_text(int help){
     printf("%s\n", "Usage: ciaaw [OPTION]... [ELEMENT|SPECIES]...");
     if(help){
         printf("%s\n", "Try \'ciaaw -h|--help\' for more information.");
     }
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: HELP_TEXT()
-//----------------------------------------------------------------------
-//{{{
 static void help_text(struct option_t *options){
-int i=0;
-char buf[64];
-usage_text(0);
-printf("%s\n", "ciaaw - atomic weights, isotopic compositions and nuclides' atomic weights.");
-printf("%s\n", "");
-while(options[i].s != NULL){
+    int i=0;
+    char buf[64];
+    usage_text(0);
+    printf("%s\n", "ciaaw - atomic weights, isotopic compositions and nuclides' atomic weights.");
+    printf("%s\n", "");
+    while(options[i].s != NULL){
     buf[0] = '\0';
     strcat(buf, options[i].s);
     if(options[i].l != NULL){
@@ -76,34 +61,21 @@ while(options[i].s != NULL){
 }
 printf("%s\n", "");
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: LONG2SHORT()
-//----------------------------------------------------------------------
-//{{{
 static char *long2short(char *option, struct option_t *options){
-int i=0;
-if(option==NULL){return NULL;}
-if(strlen(option)<3){return option;}
-if(!((option[0]=='-') && (option[1]=='-'))){return option;}
+    int i=0;
+    if(option==NULL){return NULL;}
+    if(strlen(option)<3){return option;}
+    if(!((option[0]=='-') && (option[1]=='-'))){return option;}
 
-while(options[i].s!=NULL){
-    if(strcmp(option, options[i].l)==0){return options[i].s;}
-    else{i++;}
+    while(options[i].s!=NULL){
+        if(strcmp(option, options[i].l)==0){return options[i].s;}
+        else{i++;}
+    }
+    return option;
 }
-return option;
-}
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: _MM()
-//----------------------------------------------------------------------
-//{{{
 double _mm(char **s, char *end, int *ierr, char *errmsg){
-    
     char terminator;
     int n, i;
     double m, m2, C, M;
@@ -220,15 +192,8 @@ double _mm(char **s, char *end, int *ierr, char *errmsg){
 
     return m;
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION: MM()
-//----------------------------------------------------------------------
-//{{{
 double mm(char *s, int *ierr, char *errmsg){
-    
     int lb, rb;
     double m;
     char *s2,*_s2;
@@ -265,12 +230,8 @@ double mm(char *s, int *ierr, char *errmsg){
 
     return m;
 }
-//}}}
-//----------------------------------------------------------------------
-
 
 int main(int argc, char **argv){
-    
     int i,j,k, iopt;
     char *s;
 

@@ -11,8 +11,8 @@ module testsuite_naw
 contains
 
 subroutine collect_suite_naw(testsuite)
-  type(unittest_type), allocatable, intent(out) :: testsuite(:)
-  testsuite = [new_unittest("NAW", test_naw), &
+    type(unittest_type), allocatable, intent(out) :: testsuite(:)
+    testsuite = [new_unittest("NAW", test_naw), &
                new_unittest("N NAW", test_naw)]
 end subroutine collect_suite_naw
 

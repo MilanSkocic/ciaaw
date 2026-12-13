@@ -11,8 +11,8 @@ module testsuite_saw
 contains
 
 subroutine collect_suite_saw(testsuite)
-  type(unittest_type), allocatable, intent(out) :: testsuite(:)
-  testsuite = [new_unittest("ASAW", test_asaw)]
+    type(unittest_type), allocatable, intent(out) :: testsuite(:)
+    testsuite = [new_unittest("ASAW", test_asaw)]
 end subroutine collect_suite_saw
 
 

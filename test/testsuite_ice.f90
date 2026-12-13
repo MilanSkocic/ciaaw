@@ -12,8 +12,8 @@ module testsuite_ice
 contains
 
 subroutine collect_suite_ice(testsuite)
-  type(unittest_type), allocatable, intent(out) :: testsuite(:)
-  testsuite = [new_unittest("ICE", test_ice),&
+    type(unittest_type), allocatable, intent(out) :: testsuite(:)
+    testsuite = [new_unittest("ICE", test_ice),&
                new_unittest("N ICE", test_nice),&
                new_unittest("ICE SUM", test_ice_sum)]
 end subroutine collect_suite_ice
@@ -100,7 +100,6 @@ subroutine test_ice_sum(error)
         call check(error, value, expected)
         if (allocated(error)) return
     end do
-
 end subroutine test_ice_sum
 
 end module testsuite_ice

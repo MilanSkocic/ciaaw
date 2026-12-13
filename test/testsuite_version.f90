@@ -11,8 +11,8 @@ module testsuite_version
 contains
 
 subroutine collect_suite_version(testsuite)
-  type(unittest_type), allocatable, intent(out) :: testsuite(:)
-  testsuite = [new_unittest("VERSION", test_version)]
+    type(unittest_type), allocatable, intent(out) :: testsuite(:)
+    testsuite = [new_unittest("VERSION", test_version)]
 end subroutine collect_suite_version
 
 
